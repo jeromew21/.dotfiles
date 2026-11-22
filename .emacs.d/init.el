@@ -21,12 +21,12 @@
 ;; Load configuration modules
 (require 'core)
 (require 'packages)
+(require 'fonts)
 (require 'theme)
 (require 'appearance)
 (require 'editing)
 (require 'debugging)
 (require 'programming)
-(require 'fonts)
 (require 'keybindings)
 
 ;; Custom variables

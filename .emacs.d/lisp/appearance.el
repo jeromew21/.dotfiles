@@ -2,16 +2,13 @@
 
 (add-to-list 'default-frame-alist '(fullscreen . maximized))
 
-(setq frame-title-format "Emacs")
+(setq frame-title-format "Jeromemacs")
 (setq ns-use-proxy-icon nil)
 
 (menu-bar-mode -1)
 (scroll-bar-mode -1)
 (tool-bar-mode -1)
 
-(setq-default c-basic-offset 4
-              tab-width 4
-              indent-tabs-mode nil)
 
 ;; Personally, I don't believe in relative line numbers
 ;; Apply globally and before enabling the mode
@@ -24,13 +21,10 @@
 (add-hook 'prog-mode-hook
           (lambda ()
             (setq show-trailing-whitespace t)))
-(setq-default fill-column 100)
 
 ;; The fill-column-indicator is a nice visual indicator of the fill column, but it can be distracting. I will leave it off for now.
 ;; (global-display-fill-column-indicator-mode 1)
-
-(setq visible-bell t)
-(setq ring-bell-function 'ignore)
+(setq-default fill-column 100)
 
 (use-package doom-modeline
   :ensure t

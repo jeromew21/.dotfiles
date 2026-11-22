@@ -1,25 +1,10 @@
 ;;; theme.el --- Theme configuration -*- lexical-binding: t; -*-
 
-(defun my/load-doom-theme (theme)
-  "Disable active themes, load Doom THEME, and sync custom faces."
-  (mapc #'disable-theme custom-enabled-themes)
-  (load-theme theme t)
-  ;; Keep keycap badges synced with the active Solarized palette
-  (set-face-attribute 'help-key-binding nil
-                      :inherit 'fixed-pitch
-                      :foreground (doom-color 'blue)
-                      :background (doom-color 'bg-alt)
-                      :box `(:line-width (-1 . -1) :color ,(doom-color 'base4))))
-
-(defun my/toggle-solarized-theme ()
-  "Toggle between `doom-solarized-light' and `doom-solarized-dark'."
-  (interactive)
-  (let ((next
-         (if (memq 'doom-solarized-light custom-enabled-themes)
-             'doom-solarized-dark
-           'doom-solarized-light)))
-    (my/load-doom-theme next)
-    (message "Theme: %s" next)))
+(use-package ef-themes :ensure t :defer t)
+(use-package modus-themes :ensure t :defer t)
+(use-package doric-themes :ensure t :defer t)
+(use-package base16-theme :ensure t :defer t)
+(use-package almost-mono-themes :ensure t :defer t)
 
 (use-package
  doom-themes
@@ -28,8 +13,8 @@
  (doom-themes-enable-bold nil)
  (doom-themes-enable-italic nil)
  :config
- (my/load-doom-theme 'doom-solarized-light)
  (set-face-attribute 'font-lock-comment-face nil :slant 'italic))
+
 (defvar my-current-theme nil
   "Currently active theme symbol.")
 
@@ -71,6 +56,22 @@
         (error
          (message "[config] Failed to load theme `%s': %s" theme (error-message-string err))))
     (message "[config] Theme `%s' is not installed; skipping." theme)))
+
+;; TODO: make this a no-op if the current theme is not solarized
+(defun my/toggle-solarized-theme ()
+  "Toggle between `doom-solarized-light' and `doom-solarized-dark'."
+  (interactive)
+  (let ((next
+         (if (memq 'doom-solarized-light custom-enabled-themes)
+             'doom-solarized-dark
+           'doom-solarized-light)))
+    (my/load-theme next t)
+    (set-face-attribute 'help-key-binding nil
+                        :inherit 'fixed-pitch
+                        :foreground (doom-color 'blue)
+                        :background (doom-color 'bg-alt)
+                        :box `(:line-width (-1 . -1) :color ,(doom-color 'base4)))
+    (message "Theme: %s" next)))
 
 (my/load-theme-state)
 

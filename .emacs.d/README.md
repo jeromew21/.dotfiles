@@ -9,6 +9,7 @@ Some goals are
 - Support power user features (fuzzy search, LSP, AI completion, etc.)
 - Support multiple languages and file formats
 - Hide all the shit you don't need
+- Fearlessly cycle through fonts and themes
 
 ## Languages supported (with LSP)
 - C/C++

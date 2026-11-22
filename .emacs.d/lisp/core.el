@@ -10,4 +10,7 @@
 (defun display-startup-echo-area-message ()
   (message nil))
 
+(setq visible-bell t)
+(setq ring-bell-function 'ignore)
+
 (provide 'core)

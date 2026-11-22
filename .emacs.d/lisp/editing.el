@@ -1,5 +1,9 @@
 ;;; editing.el --- Editing configuration -*- lexical-binding: t; -*-
 
+(setq-default c-basic-offset 4
+              tab-width 4
+              indent-tabs-mode nil)
+
 (prefer-coding-system 'utf-8)
 ;; (set-default-coding-systems 'utf-8)
 ;; (set-language-environment 'utf-8)
@@ -140,20 +144,7 @@
 (with-eval-after-load 'consult
   (add-to-list 'consult-buffer-filter "\\`\\*.*\\*\\'"))
 
-;; Search project for symbols using eglot and consult
 (use-package consult-eglot :ensure t :after (eglot consult))
-
-;; TODO: do we even care about embark?
-(use-package
- embark
- :ensure t
- :bind (("C-." . embark-act) ("C-;" . embark-dwim) ("C-h B" . embark-bindings)))
-
-(use-package
- embark-consult
- :ensure t
- :after (embark consult)
- :hook (embark-collect-mode . consult-preview-at-point-mode))
 
 (use-package magit :ensure t :commands (magit-status magit-dispatch magit-file-dispatch))
 
@@ -166,13 +157,6 @@
 (use-package multiple-cursors :ensure t :defer t)
 
 (use-package evil-nerd-commenter :ensure t :defer t)
-
-(use-package
- vterm
- :commands vterm
- :config
- ;; Maximize the scrollback buffer size
- (setq vterm-max-scrollback 10000))
 
 (use-package
  imenu-list
