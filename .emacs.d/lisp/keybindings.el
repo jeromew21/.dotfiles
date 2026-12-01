@@ -162,6 +162,11 @@
  "e x"
  #'eval-expression
 
+ "c"
+ '(:ignore t :which-key "copilot")
+ "c r"
+ #'copilot-diagnose
+
  "k"
  #'kill-compilation
 
@@ -195,6 +200,13 @@
  "a l"
  #'avy-goto-line
 
+ "t"
+ '(:ignore t :which-key "themes")
+ "t t"
+ #'my/load-theme
+ "t s"
+ #'my/toggle-solarized-theme
+
  "h"
  '(:ignore t :which-key "help")
  "h f"
@@ -212,6 +224,6 @@
 
 (keymap-global-set "C-/" #'evilnc-comment-or-uncomment-lines)
 
-(which-key-add-key-based-replacements "SPC SPC" "M-x" "SPC /" "comment/uncomment")
+(which-key-add-key-based-replacements "SPC SPC" "M-x")
 
 (provide 'keybindings)

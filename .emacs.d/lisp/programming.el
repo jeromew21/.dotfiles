@@ -42,4 +42,20 @@
 (setq TeX-source-correlate-mode t)
 (setq TeX-source-correlate-start-server t)
 
+;; For built-in Flymake (used by Eglot)
+(with-eval-after-load 'flymake
+  (set-face-attribute 'flymake-error nil
+                      :underline '(:style wave :color "Red1")
+                      :background nil
+                      :foreground nil
+                      :weight 'normal))
+
+;; For Flycheck
+(with-eval-after-load 'flycheck
+  (set-face-attribute 'flycheck-error nil
+                      :underline '(:style wave :color "Red1")
+                      :background nil
+                      :foreground nil
+                      :weight 'normal))
+
 (provide 'programming)
